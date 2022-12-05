@@ -1,0 +1,145 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+@import '_border';
+@import '_breakpoints.less';
+@import '_colors.less';
+@import '_fonts.less';
+@import '_size.less';
+
+@media screen {
+    body {
+        font-family: @font-body;
+
+        .page-wrapper {
+            background-color: @color-page-background;
+
+            header.page-header {
+                background-color: @color-header-background;
+                border: @border-header @color-header-border;
+
+                .header.content {
+                    .nav-toggle {
+                        &:before {
+                            color: @color-header-icon;
+                        }
+                    }
+
+                    .minicart-wrapper {
+                        a.showcart {
+                            &:before {
+                                color: @color-header-icon;
+                            }
+                        }
+                    }
+                }
+            }
+
+            div.nav-sections {
+                background-color: @color-nav-background;
+
+                .nav-sections-items {
+                    .nav-sections-item-content {
+                        nav.navigation {
+                            > ul {
+                                li.level0 {
+                                    a.level-top {
+                                        color: @color-nav-links;
+
+                                        &:hover {
+                                            color: @color-nav-links;
+                                        }
+
+                                        &:visited {
+                                            color: @color-nav-links;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            div.page-main {
+                background-color: @color-main-background;
+            }
+
+            main.page-main {
+                background-color: @color-main-background;
+            }
+
+            footer.page-footer {
+                background-color: @color-footer-background;
+
+                .footer.content {
+                    border: @border-footer @color-footer-border;
+
+                    ul.footer.links {
+                        li.nav.item {
+                            a {
+                                color: @color-footer-links;
+
+                                &:visited {
+                                    color: @color-footer-links;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .action.primary, .action-primary {
+            background-color: @color-button-primary-background;
+            border-color: @color-button-primary-border;
+        }
+    }
+
+    body.cms-home {
+        div.page-main {
+            background-color: @color-main-background-home;
+        }
+
+        main.page-main {
+            background-color: @color-main-background-home;
+        }
+    }
+}
+
+@media screen and (min-width: @break-point-desktop-min) {
+    .page-wrapper {
+        header.page-header {
+            width: @sidebar-width;
+
+            .header.content {
+                .minicart-wrapper {
+                    .block-minicart {
+                        max-width: calc(@sidebar-width ~"-" 20px);
+                    }
+                }
+            }
+        }
+
+        div.nav-sections {
+            width: @sidebar-width;
+        }
+
+        div.page-main {
+            margin-left: @sidebar-width;
+            max-width: calc(100% ~"-" @sidebar-width);
+        }
+
+        main.page-main {
+            margin-left: @sidebar-width;
+            max-width: calc(100% ~"-" @sidebar-width);
+        }
+
+        footer.page-footer {
+            width: @sidebar-width;
+        }
+    }
+}

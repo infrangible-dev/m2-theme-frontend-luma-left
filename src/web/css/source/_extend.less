@@ -1,0 +1,235 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+@import '_breakpoints.less';
+@import '_generate.less';
+@import '_custom.less';
+
+@media screen {
+    .page-wrapper {
+        footer.page-footer {
+            .footer.content {
+                ul.footer.links {
+                    li.nav.item {
+                        background-color: inherit;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: @break-point-mobile-max) {
+    .page-wrapper {
+        header.page-header {
+            margin-bottom: 0;
+        }
+    }
+
+    main.page-main {
+        padding: 15px;
+    }
+}
+
+@media screen and (min-width: @break-point-tablet-min) {
+    .page-wrapper {
+        div.nav-sections {
+            .nav-sections-items {
+                .nav-sections-item-content {
+                    nav.navigation {
+                        > ul {
+                            li.level0 {
+                                margin-right: 0;
+                                font-size: 120%;
+
+                                a.level-top {
+                                    padding: 4px 12px;
+                                }
+                            }
+
+                            li.level0.active {
+                                a.level-top {
+                                    border: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: @break-point-tablet-max) {
+    .page-wrapper {
+        footer.page-footer {
+            margin-top: 0;
+
+            .footer.content {
+                padding-top: 15px;
+                padding-bottom: 15px;
+
+                ul.footer.links {
+                    li.nav.item {
+                        border: 0;
+
+                        a {
+                            padding: 5px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: @break-point-tablet-min) and (max-width: @break-point-tablet-max) {
+    .page-wrapper {
+        main.page-main {
+            padding-top: 20px;
+        }
+    }
+
+    .page-wrapper {
+        footer.page-footer {
+            padding-bottom: 0;
+        }
+    }
+}
+
+@media screen and (min-width: @break-point-desktop-min) {
+    .page-wrapper {
+        header.page-header {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            .header.content {
+                a.logo {
+                    margin-top: 15px;
+                    max-width: inherit;
+                    left: 30px;
+                }
+
+                .minicart-wrapper {
+                    margin-left: 0;
+                }
+
+                .block.block-search {
+                    float: left;
+                    margin: 0 auto;
+                    padding: 0;
+                }
+            }
+        }
+
+        div.nav-sections {
+            position: fixed;
+            left: 0;
+            top: 375px;
+            margin: 0;
+
+            .nav-sections-items {
+                .nav-sections-item-content {
+                    nav.navigation {
+                        background-color: inherit;
+
+                        > ul {
+                            padding-left: 20px;
+
+                            li.level0 {
+                                display: block;
+                                text-align: center;
+
+                                a.level-top {
+                                    line-height: 30px;
+
+                                    &:hover {
+                                        text-decoration: underline;
+                                    }
+
+                                    span {
+                                        line-height: 30px;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        div.page-main {
+            padding: 25px 25px 0 25px;
+            height: 80px;
+        }
+
+        main.page-main {
+            padding: 25px;
+            min-height: calc(~"100vh - 80px");
+
+            .columns {
+                .column.main {
+                    padding-bottom: 0;
+                }
+            }
+        }
+
+        footer.page-footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+
+            .footer.content {
+                .block.newsletter {
+                    margin: 0 auto 10px;
+                    display: block;
+                    float: none;
+                    width: 100%;
+                    max-width: 100%;
+
+                    > .content {
+                        form {
+                            display: block;
+
+                            .field.newsletter, .actions {
+                                display: block;
+                                float: none;
+                                max-width: 250px;
+                            }
+
+                            .actions {
+                                width: 100%;
+
+                                button.subscribe {
+                                    width: 100%;
+                                    margin: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                ul.footer.links {
+                    display: block;
+                    margin: 0 auto;
+                    padding-left: 10px;
+                    padding-right: 10px;
+
+                    li.nav.item {
+                        background-color: inherit;
+                        line-height: 30px;
+                        text-align: center;
+
+                        a, a:visited {
+                            font-weight: 400;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

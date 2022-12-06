@@ -129,7 +129,21 @@
     }
 }
 
-@media screen and (min-width: @break-point-desktop-min) {
+@media screen and (min-width: @break-point-m-min) and (max-width: @break-point-l-max) {
+    .page-wrapper {
+        div.nav-sections {
+            .nav-sections-items {
+                .nav-sections-item-content {
+                    nav.navigation {
+                        background-color: @color-nav-background;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media screen and (min-width: @break-point-xl-min) {
     .page-wrapper {
         header.page-header {
             width: @sidebar-width;

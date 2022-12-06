@@ -21,7 +21,7 @@
     }
 }
 
-@media screen and (max-width: @break-point-mobile-max) {
+@media screen and (max-width: @break-point-s-max) {
     .page-wrapper {
         header.page-header {
             margin-bottom: 0;
@@ -33,7 +33,7 @@
     }
 }
 
-@media screen and (min-width: @break-point-tablet-min) {
+@media screen and (min-width: @break-point-m-min) {
     .page-wrapper {
         div.nav-sections {
             .nav-sections-items {
@@ -62,7 +62,7 @@
     }
 }
 
-@media screen and (max-width: @break-point-tablet-max) {
+@media screen and (max-width: @break-point-l-max) {
     .page-wrapper {
         footer.page-footer {
             margin-top: 0;
@@ -85,21 +85,31 @@
     }
 }
 
-@media screen and (min-width: @break-point-tablet-min) and (max-width: @break-point-tablet-max) {
+@media screen and (min-width: @break-point-m-min) and (max-width: @break-point-l-max) {
     .page-wrapper {
+        div.nav-sections {
+            .nav-sections-items {
+                .nav-sections-item-content {
+                    nav.navigation {
+                        > ul {
+                            text-align: center;
+                        }
+                    }
+                }
+            }
+        }
+
         main.page-main {
             padding-top: 20px;
         }
-    }
 
-    .page-wrapper {
         footer.page-footer {
             padding-bottom: 0;
         }
     }
 }
 
-@media screen and (min-width: @break-point-desktop-min) {
+@media screen and (min-width: @break-point-xl-min) {
     .page-wrapper {
         header.page-header {
             position: fixed;

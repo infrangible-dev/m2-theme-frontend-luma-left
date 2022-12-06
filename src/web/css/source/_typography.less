@@ -1,0 +1,27 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+.lib-woff2-font-face(@family-name, @font-file, @font-display: auto, @font-weight: 400, @font-style: normal) {
+    //noinspection LessUnresolvedVariable
+    @font-face {
+        font-family: @family-name;
+        src: url('@{baseDir}fonts/@{@font-file}') format('woff2');
+        font-display: @font-display;
+        font-weight: @font-weight;
+        font-style: @font-style;
+    }
+}
+
+.lib-woff2-font-face(
+    @family-name: 'Reenie Beanie',
+    @font-file: 'z7NSdR76eDkaJKZJFkkjuvWxXPq1qw.woff2'
+);
+
+.lib-woff2-font-face(
+    @family-name: 'Encode Sans Condensed',
+    @font-file: 'j8_16_LD37rqfuwxyIuaZhE6cRXOLtm2gfT2hq-M.woff2',
+    @font-display: swap
+);

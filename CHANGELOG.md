@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1
+
+### Fixed
+
+- In the checkout of wide screens with a height below 860 pixels, the copyright line covered the end of the order
+  summary in the column; the summary can now be scrolled above it.
+
 ## 2.0.0
 
 ### Breaking changes

@@ -301,6 +301,16 @@
     }
 }
 
+//  on lower windows the copyright line runs along the bottom of the page, so the end of the summary needs room to be
+//  scrolled above it
+@media screen and (min-width: @break-point-xl-min) and (max-height: @fixed-footer-max-height) {
+    .checkout-index-index {
+        .opc-sidebar {
+            padding-bottom: @copyright-height + 20px;
+        }
+    }
+}
+
 @media screen and (min-width: @break-point-xl-min) and (max-height: @fixed-footer-max-height) {
     .page-wrapper {
         footer.page-footer {

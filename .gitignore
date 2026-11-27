@@ -1,4 +1,7 @@
-/.idea
-/generated
-/vendor
-/var
+/.idea/
+/app/code/Magento/
+/app/etc/
+/generated/
+/pub/
+/var/
+/vendor/

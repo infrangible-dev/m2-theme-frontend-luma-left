@@ -2,10 +2,13 @@
 
 <!--
  * @author      Andreas Knollmann
- * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
 -->
 <theme xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Config/etc/theme.xsd">
-    <title>Magento Luma Left</title>
+    <title>Infrangible Luma Left</title>
     <parent>Magento/luma</parent>
+    <media>
+        <preview_image>media/preview.jpg</preview_image>
+    </media>
 </theme>

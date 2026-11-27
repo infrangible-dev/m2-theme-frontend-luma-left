@@ -1,0 +1,64 @@
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+//
+//  The colors and sizes of the theme, by default the ones of Luma (with the colors of Magento's LESS library that Luma
+//  uses, where Luma defines its variables in its own module files). To change them, a child theme copies this file into
+//  its own web/css/source folder and changes the values; the styles of the theme stay in the parent.
+//  _____________________________________________
+
+//  Width of the column on the left of wide screens
+@sidebar-width: 300px;
+
+//  Position of the category navigation in the column of wide screens, from the top of the window
+@nav-top: 250px;
+
+//  Position of the order summary in the column of the checkout of wide screens, below the logo
+@checkout-summary-top: 130px;
+
+//  Height of the copyright line at the bottom of the column of wide screens (its text has two lines there)
+@copyright-height: 50px;
+
+//  Height of the window from which wide screens show the footer and the copyright line fixed at the bottom of the
+//  column; on lower windows they are shown under the content. The navigation must end above the footer. With the
+//  navigation at 250px, six categories (about 230px), the footer of Luma with the newsletter form and seven links
+//  (about 310px, with the 'About us' and 'Customer Service' links of the sample data) and the copyright line, this is
+//  860px.
+@fixed-footer-min-height: 860px;
+
+//  Width of the borders of header and footer
+@border-footer: 0;
+@border-header: 0;
+
+//  Background behind header, navigation and footer
+@color-page-background: @navigation-desktop__background;
+
+//  Bar with the welcome message and the account links at the top
+@color-panel-background: @color-gray-middle4;
+@color-panel-text: @color-white;
+@color-panel-border: @secondary__color;
+
+//  Header with logo, search and minicart
+@color-header-background: @navigation-desktop__background;
+@color-header-border: @navigation-desktop__background;
+@color-header-icon: @color-gray46;
+
+//  Category navigation
+@color-nav-background: @navigation-desktop__background;
+@color-nav-links: @navigation-desktop-level0-item__color;
+
+//  Content, with its own background on the home page
+@color-main-background: @page__background-color;
+@color-main-background-home: @page__background-color;
+
+//  Footer
+@color-footer-background: @navigation-desktop__background;
+@color-footer-border: @navigation-desktop__background;
+@color-footer-links: @color-gray34;
+
+//  Primary buttons, for example 'Add to Cart'
+@color-button-primary-background: @theme__color__primary;
+@color-button-primary-border: @theme__color__primary;

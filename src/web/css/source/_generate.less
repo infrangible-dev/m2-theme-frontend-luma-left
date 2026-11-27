@@ -1,44 +1,31 @@
 /**
  * @author      Andreas Knollmann
- * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
 @import '_breakpoints.less';
 
-@sidebar-width: 300px;
+@import '_luma-left-variables.less';
 
-@font-family: "Encode Sans Condensed";
-@font-size: 1.6rem;
+@fixed-footer-max-height: (@fixed-footer-min-height - 1);
 
-@border-footer: 0;
-@border-header: 0;
-
-@color-page-background: #321838;
-@color-header-background: #321838;
-@color-header-border: #321838;
-@color-header-icon: #E8C2DF;
-@color-nav-background: #321838;
-@color-nav-links: #f0f8ff;
-@color-main-background: #FFFFFF;
-@color-main-background-home: #FFF1F1;
-@color-footer-background: #321838;
-@color-footer-border: #321838;
-@color-footer-links: #f0f8ff;
-@color-button-primary-background: #321838;
-@color-button-primary-border: #321838;
+//  The bar with the welcome message uses the variables of Luma
+@header-panel__background-color: @color-panel-background;
+@header-panel__text-color: @color-panel-text;
 
 @media screen {
     body {
-        font-family: @font-family;
-        font-size: @font-size;
-
         .page-wrapper {
             background-color: @color-page-background;
 
             header.page-header {
                 background-color: @color-header-background;
                 border: @border-header @color-header-border;
+
+                .panel.wrapper {
+                    border-bottom-color: @color-panel-border;
+                }
 
                 .header.content {
                     .nav-toggle {
@@ -83,8 +70,9 @@
                 }
             }
 
-            div.page-main {
+            .breadcrumbs {
                 background-color: @color-main-background;
+                margin-bottom: 0;
             }
 
             main.page-main {
@@ -112,14 +100,15 @@
             }
         }
 
-        .action.primary, .action-primary {
+        .action.primary,
+        .action-primary {
             background-color: @color-button-primary-background;
             border-color: @color-button-primary-border;
         }
     }
 
     body.cms-home {
-        div.page-main {
+        .breadcrumbs {
             background-color: @color-main-background-home;
         }
 
@@ -151,7 +140,7 @@
             .header.content {
                 .minicart-wrapper {
                     .block-minicart {
-                        max-width: calc(@sidebar-width ~"-" 20px);
+                        max-width: calc(@sidebar-width ~'-' 20px);
                     }
                 }
             }
@@ -161,14 +150,14 @@
             width: @sidebar-width;
         }
 
-        div.page-main {
+        .breadcrumbs {
             margin-left: @sidebar-width;
-            max-width: calc(100% ~"-" @sidebar-width);
+            max-width: calc(100% ~'-' @sidebar-width);
         }
 
         main.page-main {
             margin-left: @sidebar-width;
-            max-width: calc(100% ~"-" @sidebar-width);
+            max-width: calc(100% ~'-' @sidebar-width);
         }
     }
 
@@ -177,7 +166,7 @@
     }
 }
 
-@media screen and (min-width: @break-point-xl-min) and (min-height: 800px) {
+@media screen and (min-width: @break-point-xl-min) and (min-height: @fixed-footer-min-height) {
     .page-wrapper {
         footer.page-footer {
             width: @sidebar-width;

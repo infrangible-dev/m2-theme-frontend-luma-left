@@ -1,6 +1,6 @@
 /**
  * @author      Andreas Knollmann
- * @copyright   Copyright (c) 2014-2022 Tofex UG (http://www.tofex.de)
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
  * @license     http://www.opensource.org/licenses/mit-license.php MIT
  */
 
@@ -8,6 +8,11 @@
 @import '_generate.less';
 
 @media screen {
+    //  Luma's select of the products per page is too narrow for two digits next to its arrow, so '12' showed as '1'
+    .toolbar .limiter .limiter-options {
+        min-width: 70px;
+    }
+
     .page-wrapper {
         footer.page-footer {
             .footer.content {
@@ -45,8 +50,8 @@
                     nav.navigation {
                         > ul {
                             li.level0 {
-                                margin-right: 0;
                                 font-size: 120%;
+                                margin-right: 0;
 
                                 a.level-top {
                                     padding: 4px 12px;
@@ -72,8 +77,8 @@
             margin-top: 0;
 
             .footer.content {
-                padding-top: 15px;
                 padding-bottom: 15px;
+                padding-top: 15px;
 
                 ul.footer.links {
                     li.nav.item {
@@ -116,34 +121,92 @@
 @media screen and (min-width: @break-point-xl-min) {
     .page-wrapper {
         header.page-header {
-            position: fixed;
             left: 0;
+            position: fixed;
             top: 0;
+            //  above the navigation and the footer, which follow in the page, so that the minicart opens over them
+            z-index: 3;
 
+            .panel.header {
+                //  a block instead of Luma's inline block, so that the bar is as high as its lines: the hidden account
+                //  menu of logged-in customers moved the baseline and made one line as high as two
+                ul.header.links {
+                    display: block;
+                    float: none;
+
+                    li.greet.welcome {
+                        margin-left: 0;
+                    }
+
+                    //  logged out: 'Sign In or Create an Account' on a line below the welcome message
+                    li.greet.welcome:has( + li.authorization-link) {
+                        display: block;
+                    }
+
+                    li.greet.welcome + li.authorization-link {
+                        margin-left: 0;
+                    }
+
+                    //  logged in: the account menu stays next to the welcome message, further links follow below (Luma
+                    //  hides the authorization link after the account menu)
+                    li.customer-welcome + li.authorization-link + li {
+                        display: block;
+                        margin-left: 0;
+                    }
+                }
+            }
+
+            //  the logo on a line of its own, below it the search field and the minicart next to each other
             .header.content {
+                align-items: center;
+                display: flex;
+                flex-wrap: wrap;
+
                 a.logo {
+                    flex: 0 0 100%;
+                    left: 30px;
                     margin-top: 15px;
                     max-width: inherit;
-                    left: 30px;
-                }
-
-                .minicart-wrapper {
-                    margin-left: 0;
+                    order: 1;
                 }
 
                 .block.block-search {
-                    float: left;
-                    margin: 0 auto;
+                    flex: 1 1 150px;
+                    float: none;
+                    margin: 0;
+                    min-width: 0;
+                    order: 2;
                     padding: 0;
+                    width: auto;
+
+                    //  a bit smaller, so that the placeholder fits into the narrower field
+                    input {
+                        font-size: 13px;
+                    }
+                }
+
+                .minicart-wrapper {
+                    float: none;
+                    margin-left: 15px;
+                    order: 3;
+                }
+
+                //  the link to compared products, if there are any, below search and minicart
+                .compare.wrapper {
+                    flex: 0 0 100%;
+                    order: 4;
                 }
             }
         }
 
         div.nav-sections {
-            position: fixed;
             left: 0;
-            top: 375px;
             margin: 0;
+            position: fixed;
+            top: @nav-top;
+            //  above the footer and the content (Luma gives the columns of the content the z-index 1), so that submenus
+            //  open over them, and below the header with the minicart
+            z-index: 2;
 
             .nav-sections-items {
                 .nav-sections-item-content {
@@ -168,6 +231,14 @@
                                         line-height: 30px;
                                     }
                                 }
+
+                                //  space between the name and the arrow of categories with subcategories, which Luma
+                                //  positions in the right padding of the link; the same padding on the left keeps the
+                                //  name centered
+                                &.parent > a.level-top {
+                                    padding-left: 20px;
+                                    padding-right: 20px;
+                                }
                             }
                         }
                     }
@@ -175,14 +246,12 @@
             }
         }
 
-        div.page-main {
+        .breadcrumbs {
             padding: 25px 25px 0 25px;
-            height: 80px;
         }
 
         main.page-main {
             padding: 25px;
-            min-height: calc(~"100vh - 80px");
 
             .columns {
                 .column.main {
@@ -193,7 +262,46 @@
     }
 }
 
-@media screen and (min-width: @break-point-xl-min) and (max-height: 799px) {
+//  The checkout of wide screens shows the order summary in the column below the logo and the steps of the checkout on
+//  the whole width; the summary scrolls if it is higher than the column
+@media screen and (min-width: @break-point-xl-min) {
+    .checkout-index-index {
+        .opc-wrapper {
+            width: 100%;
+        }
+
+        .opc-sidebar {
+            bottom: 0;
+            box-sizing: border-box;
+            left: 0;
+            margin: 0;
+            overflow-y: auto;
+            padding: 0 20px 20px;
+            position: fixed;
+            top: @checkout-summary-top;
+            width: @sidebar-width;
+
+            .opc-block-summary {
+                padding: 20px;
+            }
+
+            .opc-block-shipping-information {
+                padding: 0 20px;
+            }
+        }
+    }
+}
+
+//  above the copyright line, which is fixed at the bottom of the column on high windows
+@media screen and (min-width: @break-point-xl-min) and (min-height: @fixed-footer-min-height) {
+    .checkout-index-index {
+        .opc-sidebar {
+            bottom: @copyright-height;
+        }
+    }
+}
+
+@media screen and (min-width: @break-point-xl-min) and (max-height: @fixed-footer-max-height) {
     .page-wrapper {
         footer.page-footer {
             .footer.content {
@@ -212,40 +320,91 @@
     }
 }
 
-@media screen and (min-width: @break-point-xl-min) and (min-height: 800px) {
+@media screen and (min-width: @break-point-xl-min) and (min-height: @fixed-footer-min-height) {
     .page-wrapper {
-        footer.page-footer {
-            position: fixed;
-            left: 0;
+        //  the copyright line at the very bottom of the column, the footer above it
+        small.copyright {
+            align-items: center;
             bottom: 0;
+            box-sizing: border-box;
+            display: flex;
+            height: @copyright-height;
+            justify-content: center;
+            left: 0;
+            padding: 0 20px;
+            position: fixed;
+            width: @sidebar-width;
+        }
 
+        footer.page-footer {
+            bottom: @copyright-height;
+            left: 0;
+            position: fixed;
+
+            //  the newsletter form below the footer links
             .footer.content {
+                display: flex;
+                flex-direction: column;
+
                 .block.newsletter {
-                    margin: 0 auto 10px;
                     display: block;
                     float: none;
-                    width: 100%;
+                    margin: 10px auto 0;
                     max-width: 100%;
+                    order: 3;
+                    width: 100%;
 
+                    //  the email field and next to it the subscribe button with an arrow instead of the text; the
+                    //  button keeps its title 'Subscribe' as hover text and its label for screen readers
                     > .content {
                         form {
-                            display: block;
+                            display: flex;
+                            margin: 0 auto;
+                            max-width: 250px;
 
-                            .field.newsletter, .actions {
-                                display: block;
+                            .field.newsletter {
+                                flex: 1 1 auto;
                                 float: none;
-                                max-width: 250px;
+                                margin: 0;
+                                max-width: none;
+                                min-width: 0;
+
+                                input {
+                                    font-size: 13px;
+                                }
                             }
 
                             .actions {
-                                width: 100%;
+                                display: block;
+                                flex: 0 0 auto;
+                                float: none;
+                                width: auto;
 
                                 button.subscribe {
-                                    width: 100%;
+                                    .lib-icon-font(@icon-next, @icons__font-name, 18px, 18px, inherit);
+
+                                    height: 100%;
                                     margin: 0;
+                                    padding: 0 12px;
+                                    width: auto;
+
+                                    span {
+                                        .lib-visually-hidden();
+                                    }
                                 }
                             }
                         }
+                    }
+                }
+
+                //  the links of CMS blocks, for example 'About us' of the Luma sample data, which Luma places next to
+                //  the footer links
+                > div.links {
+                    display: block;
+                    padding-right: 0;
+
+                    .widget.block {
+                        float: none;
                     }
                 }
 
@@ -257,11 +416,15 @@
 
                     li.nav.item {
                         background-color: inherit;
-                        line-height: 30px;
+                        line-height: 24px;
                         text-align: center;
 
-                        a, a:visited {
+                        a {
                             font-weight: 400;
+
+                            &:visited {
+                                font-weight: 400;
+                            }
                         }
                     }
                 }

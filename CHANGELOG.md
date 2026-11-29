@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.2
+
+### Fixed
+
+- Pages with the full-width layouts of Page Builder, for example categories in Magento 2.4.9, showed a band in the color
+  of the column above the content on wide screens: the empty container for messages grew to half of the window. The
+  containers of these layouts (category image and CMS block, messages, product details and description) now keep the
+  height of their content, start right of the column and have the background of the content.
+
 ## 2.0.1
 
 ### Fixed

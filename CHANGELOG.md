@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.4
+
+### Fixed
+
+- The styles of the menu drawer of small screens (2.0.3) follow the Magento coding standard again (nested selectors
+  instead of selector lists with pseudo classes); the drawer looks the same.
+
 ## 2.0.3
 
 ### Fixed

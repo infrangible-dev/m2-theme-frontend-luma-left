@@ -161,23 +161,37 @@
                     nav.navigation {
                         background-color: @color-nav-background;
 
-                        a,
-                        a:hover,
-                        a:visited,
-                        .level0.active > a:not(.ui-state-active),
-                        .level0.has-active > a:not(.ui-state-active) {
+                        //  also the links of the current category, which Luma makes dark
+                        a {
                             color: @color-nav-links;
+
+                            &:hover {
+                                color: @color-nav-links;
+                            }
+
+                            &:visited {
+                                color: @color-nav-links;
+                            }
                         }
                     }
 
                     .header.links {
                         color: @color-nav-links;
 
-                        li.greet.welcome,
-                        a,
-                        a:hover,
-                        a:visited {
+                        li.greet.welcome {
                             color: @color-nav-links;
+                        }
+
+                        a {
+                            color: @color-nav-links;
+
+                            &:hover {
+                                color: @color-nav-links;
+                            }
+
+                            &:visited {
+                                color: @color-nav-links;
+                            }
                         }
                     }
                 }

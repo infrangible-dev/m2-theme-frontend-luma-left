@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.5
+
+### Fixed
+
+- The composer.json of 2.0.4 was empty, so that 2.0.4 cannot be installed; 2.0.5 is 2.0.4 with the composer.json.
+
 ## 2.0.4
 
 ### Fixed

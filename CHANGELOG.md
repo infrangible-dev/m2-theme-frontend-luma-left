@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.6
+
+### Fixed
+
+- In the checkout of wide screens, the shipping address and the shipping method below the order summary (step of the
+  payment) were shown directly on the column, in the dark text of Luma, so that they could not be read on a dark
+  column. They are now in a box with the background of the order summary.
+
 ## 2.0.5
 
 ### Fixed

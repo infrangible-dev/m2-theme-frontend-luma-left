@@ -144,6 +144,48 @@
     }
 }
 
+//  On small screens Luma shows the navigation in a drawer with tabs for the menu and the account links, with its own
+//  light grey background and dark links: the drawer gets the background and the link color of the navigation, so that
+//  the links stay readable on a dark navigation. The tab that is not selected keeps the colors of Luma.
+@media screen and (max-width: @break-point-s-max) {
+    .page-wrapper {
+        div.nav-sections {
+            .nav-sections-item-title.active {
+                .nav-sections-item-switch {
+                    color: @color-nav-links;
+                }
+            }
+
+            .nav-sections-items {
+                .nav-sections-item-content {
+                    nav.navigation {
+                        background-color: @color-nav-background;
+
+                        a,
+                        a:hover,
+                        a:visited,
+                        .level0.active > a:not(.ui-state-active),
+                        .level0.has-active > a:not(.ui-state-active) {
+                            color: @color-nav-links;
+                        }
+                    }
+
+                    .header.links {
+                        color: @color-nav-links;
+
+                        li.greet.welcome,
+                        a,
+                        a:hover,
+                        a:visited {
+                            color: @color-nav-links;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 //  Luma lets every .page-main grow to fill the window: the containers of Page Builder's full-width layouts keep the
 //  height of their content, so that only the main content grows (an empty container for messages took half the window)
 .page-wrapper {

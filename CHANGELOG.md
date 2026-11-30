@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.3
+
+### Fixed
+
+- On small screens (up to 768 pixels) the menu drawer kept the light grey background of Luma while its links got the
+  link color of the navigation, so that light navigation colors made the links unreadable (white on white). The drawer
+  now has the background of the navigation, and its links, the account links and the selected tab the link color of
+  the navigation.
+
 ## 2.0.2
 
 ### Fixed

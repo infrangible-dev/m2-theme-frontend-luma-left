@@ -14,7 +14,8 @@ Luma.
   are shown under the content. The breadcrumbs and the content start right of the column.
 - **Checkout:** on wide screens the order summary is in the column below the logo and scrolls there if it is long; the
   steps of the checkout use the whole width.
-- **Narrower screens:** the layout of Luma.
+- **Narrower screens:** the layout of Luma; on small screens (up to 768 pixels) the menu drawer has the background and
+  the link color of the navigation.
 - **Colors and fonts:** those of Luma; the column has the light grey background of Luma's navigation.
 
 ## Changing colors and sizes

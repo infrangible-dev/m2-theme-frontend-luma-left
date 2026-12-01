@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.8
+
+### Fixed
+
+- In the checkout of wide screens, the shipping address and method were in a second box below the order summary, with
+  the column visible between them, and the scroll bar of a long summary ran down to the bottom of the column, beyond
+  the boxes. Summary, shipping address and method are now one box, as high as its content and at most down to the
+  copyright line, and the scroll bar runs along this box.
+
 ## 2.0.7
 
 ### Fixed

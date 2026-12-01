@@ -263,8 +263,9 @@
 }
 
 //  The checkout of wide screens shows the order summary in the column below the logo and the steps of the checkout on
-//  the whole width; the summary scrolls if it is higher than the column, with the scroll bar right next to its box (the
-//  space on the left and right of the box is outside of the scrolling element, not its padding)
+//  the whole width. The scrolling element is the box of the summary (with the background of Luma's summary), as high as
+//  its content and at most down to the copyright line, so that the scroll bar runs along the box and not beyond it; the
+//  shipping address and method (from the step of the payment) follow the summary in the same box, without a gap
 @media screen and (min-width: @break-point-xl-min) {
     .checkout-index-index {
         .opc-wrapper {
@@ -272,50 +273,33 @@
         }
 
         .opc-sidebar {
-            bottom: 0;
+            //  the background of the order summary of Luma
+            background: @color-white-smoke;
             box-sizing: border-box;
             left: 20px;
             margin: 0;
+            //  above the copyright line, which is at the bottom of the column (fixed on high windows, at the end of the
+            //  page on lower ones)
+            max-height: calc(100vh ~'-' @checkout-summary-top ~'-' @copyright-height ~'-' 20px);
             overflow-y: auto;
-            padding: 0 0 20px;
+            padding: 0;
             position: fixed;
             top: @checkout-summary-top;
             width: calc(@sidebar-width ~'-' 40px);
 
             .opc-block-summary {
+                margin: 0;
                 padding: 20px;
             }
 
-            //  in a box like the order summary, so that its texts are readable on every color of the column; the box is
-            //  on the inner element, which Magento renders only from the step of the payment
+            //  readable on every color of the column in the box of the summary
             .opc-block-shipping-information {
                 padding: 0;
 
                 .shipping-information {
-                    //  the background of the order summary of Luma
-                    background: @color-white-smoke;
-                    padding: 20px;
+                    padding: 0 20px 20px;
                 }
             }
-        }
-    }
-}
-
-//  above the copyright line, which is fixed at the bottom of the column on high windows
-@media screen and (min-width: @break-point-xl-min) and (min-height: @fixed-footer-min-height) {
-    .checkout-index-index {
-        .opc-sidebar {
-            bottom: @copyright-height;
-        }
-    }
-}
-
-//  on lower windows the copyright line runs along the bottom of the page, so the end of the summary needs room to be
-//  scrolled above it
-@media screen and (min-width: @break-point-xl-min) and (max-height: @fixed-footer-max-height) {
-    .checkout-index-index {
-        .opc-sidebar {
-            padding-bottom: @copyright-height + 20px;
         }
     }
 }

@@ -12,9 +12,9 @@ Luma.
   screens of at least 860 pixels height the footer with the footer links, below them the newsletter form (an arrow
   button next to the email field), and the copyright line are fixed at the bottom of the column; on lower screens they
   are shown under the content. The breadcrumbs and the content start right of the column.
-- **Checkout:** on wide screens the order summary is in the column below the logo and scrolls there if it is long; the
-  shipping address and method follow in a box like the summary. The steps of the checkout use the whole width. With a
-  higher logo, move the summary down with `@checkout-summary-top`, so that the header does not cover its top.
+- **Checkout:** on wide screens the order summary is in the column below the logo, in one box with the shipping
+  address and method, which scrolls if it is higher than the column. The steps of the checkout use the whole width.
+  With a higher logo, move the summary down with `@checkout-summary-top`, so that the header does not cover its top.
 - **Narrower screens:** the layout of Luma; on small screens (up to 768 pixels) the menu drawer has the background and
   the link color of the navigation.
 - **Colors and fonts:** those of Luma; the column has the light grey background of Luma's navigation.

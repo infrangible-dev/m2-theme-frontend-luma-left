@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.7
+
+### Fixed
+
+- In the checkout of wide screens, the scroll bar of a long order summary was at the edge of the column, 20 pixels
+  away from the box of the summary. It is now right next to the box.
+
 ## 2.0.6
 
 ### Fixed

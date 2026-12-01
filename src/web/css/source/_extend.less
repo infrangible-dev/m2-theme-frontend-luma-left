@@ -263,7 +263,8 @@
 }
 
 //  The checkout of wide screens shows the order summary in the column below the logo and the steps of the checkout on
-//  the whole width; the summary scrolls if it is higher than the column
+//  the whole width; the summary scrolls if it is higher than the column, with the scroll bar right next to its box (the
+//  space on the left and right of the box is outside of the scrolling element, not its padding)
 @media screen and (min-width: @break-point-xl-min) {
     .checkout-index-index {
         .opc-wrapper {
@@ -273,13 +274,13 @@
         .opc-sidebar {
             bottom: 0;
             box-sizing: border-box;
-            left: 0;
+            left: 20px;
             margin: 0;
             overflow-y: auto;
-            padding: 0 20px 20px;
+            padding: 0 0 20px;
             position: fixed;
             top: @checkout-summary-top;
-            width: @sidebar-width;
+            width: calc(@sidebar-width ~'-' 40px);
 
             .opc-block-summary {
                 padding: 20px;
